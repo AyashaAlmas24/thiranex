@@ -1,0 +1,589 @@
+# Advanced JavaScript To-Do List Application
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Advanced To-Do App</title>
+
+    <style>
+
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --text: #f8fafc;
+            --border: #334155;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e1b4b,
+                    #312e81
+                );
+
+            min-height: 100vh;
+
+            color: var(--text);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+
+            background: rgba(30, 41, 59, 0.8);
+
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            border-radius: 24px;
+
+            padding: 2rem;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+
+            font-size: 3rem;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #60a5fa,
+                    #a78bfa,
+                    #f472b6
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .todo-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .todo-input {
+            flex: 1;
+
+            padding: 1rem;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--border);
+
+            background: #0f172a;
+
+            color: white;
+
+            font-size: 1rem;
+        }
+
+        .todo-input:focus {
+            outline: 3px solid var(--primary);
+        }
+
+        .add-btn {
+            padding: 1rem 1.5rem;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color: white;
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+
+            margin-bottom: 2rem;
+
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.2rem;
+
+            border-radius: 10px;
+
+            border: none;
+
+            cursor: pointer;
+
+            background: #334155;
+
+            color: white;
+
+            transition: 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+        }
+
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 1rem;
+
+            padding: 1rem;
+
+            margin-bottom: 1rem;
+
+            border-radius: 16px;
+
+            background: rgba(255,255,255,0.05);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            animation: fadeIn 0.4s ease;
+        }
+
+        .todo-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            flex: 1;
+        }
+
+        .todo-text {
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .completed .todo-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 0.6rem 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .complete-btn {
+            background: var(--success);
+        }
+
+        .edit-btn {
+            background: #f59e0b;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .empty-message {
+            text-align: center;
+            opacity: 0.7;
+            margin-top: 2rem;
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .todo-form {
+                flex-direction: column;
+            }
+
+            .todo-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .todo-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Advanced To-Do App</h1>
+
+        <form class="todo-form" id="todoForm">
+
+            <input
+                type="text"
+                id="todoInput"
+                class="todo-input"
+                placeholder="Enter a task..."
+                required
+            >
+
+            <button class="add-btn" type="submit">
+                Add Task
+            </button>
+
+        </form>
+
+        <section class="filters">
+
+            <button
+                class="filter-btn active"
+                data-filter="all"
+            >
+                All
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="active"
+            >
+                Active
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="completed"
+            >
+                Completed
+            </button>
+
+        </section>
+
+        <ul class="todo-list" id="todoList"></ul>
+
+        <p class="empty-message" id="emptyMessage">
+            No tasks available.
+        </p>
+
+    </main>
+
+    <script>
+
+        // DOM ELEMENTS
+        const todoForm = document.getElementById('todoForm');
+
+        const todoInput = document.getElementById('todoInput');
+
+        const todoList = document.getElementById('todoList');
+
+        const filterButtons =
+            document.querySelectorAll('.filter-btn');
+
+        const emptyMessage =
+            document.getElementById('emptyMessage');
+
+        // APPLICATION STATE
+        let todos =
+            JSON.parse(localStorage.getItem('todos')) || [];
+
+        let currentFilter = 'all';
+
+        // SAVE TO LOCAL STORAGE
+        function saveTodos() {
+
+            localStorage.setItem(
+                'todos',
+                JSON.stringify(todos)
+            );
+        }
+
+        // RENDER TODOS
+        function renderTodos() {
+
+            todoList.innerHTML = '';
+
+            let filteredTodos = todos;
+
+            if (currentFilter === 'active') {
+
+                filteredTodos =
+                    todos.filter(todo => !todo.completed);
+            }
+
+            if (currentFilter === 'completed') {
+
+                filteredTodos =
+                    todos.filter(todo => todo.completed);
+            }
+
+            emptyMessage.style.display =
+                filteredTodos.length === 0
+                ? 'block'
+                : 'none';
+
+            filteredTodos.forEach(todo => {
+
+                const li =
+                    document.createElement('li');
+
+                li.className =
+                    `todo-item ${
+                        todo.completed
+                        ? 'completed'
+                        : ''
+                    }`;
+
+                li.dataset.id = todo.id;
+
+                li.innerHTML = `
+                    <div class="todo-content">
+
+                        <input
+                            type="checkbox"
+                            class="complete-checkbox"
+                            ${
+                                todo.completed
+                                ? 'checked'
+                                : ''
+                            }
+                        >
+
+                        <span class="todo-text">
+                            ${todo.text}
+                        </span>
+
+                    </div>
+
+                    <div class="todo-actions">
+
+                        <button
+                            class="action-btn edit-btn"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            class="action-btn delete-btn"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+                `;
+
+                todoList.appendChild(li);
+            });
+        }
+
+        // ADD TODO
+        todoForm.addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+            const text =
+                todoInput.value.trim();
+
+            if (!text) return;
+
+            const newTodo = {
+
+                id: Date.now(),
+
+                text,
+
+                completed: false
+            };
+
+            todos.push(newTodo);
+
+            saveTodos();
+
+            renderTodos();
+
+            todoInput.value = '';
+        });
+
+        // EVENT DELEGATION
+        todoList.addEventListener('click', (e) => {
+
+            const item =
+                e.target.closest('.todo-item');
+
+            if (!item) return;
+
+            const id =
+                Number(item.dataset.id);
+
+            // DELETE
+            if (
+                e.target.classList.contains('delete-btn')
+            ) {
+
+                todos =
+                    todos.filter(
+                        todo => todo.id !== id
+                    );
+
+                saveTodos();
+
+                renderTodos();
+            }
+
+            // EDIT
+            if (
+                e.target.classList.contains('edit-btn')
+            ) {
+
+                const todo =
+                    todos.find(todo => todo.id === id);
+
+                const updatedText =
+                    prompt(
+                        'Edit Task:',
+                        todo.text
+                    );
+
+                if (
+                    updatedText !== null &&
+                    updatedText.trim() !== ''
+                ) {
+
+                    todo.text =
+                        updatedText.trim();
+
+                    saveTodos();
+
+                    renderTodos();
+                }
+            }
+        });
+
+        // TOGGLE COMPLETE
+        todoList.addEventListener('change', (e) => {
+
+            if (
+                e.target.classList.contains(
+                    'complete-checkbox'
+                )
+            ) {
+
+                const item =
+                    e.target.closest('.todo-item');
+
+                const id =
+                    Number(item.dataset.id);
+
+                const todo =
+                    todos.find(todo => todo.id === id);
+
+                todo.completed =
+                    e.target.checked;
+
+                saveTodos();
+
+                renderTodos();
+            }
+        });
+
+        // FILTERS
+        filterButtons.forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                filterButtons.forEach(btn =>
+                    btn.classList.remove('active')
+                );
+
+                button.classList.add('active');
+
+                currentFilter =
+                    button.dataset.filter;
+
+                renderTodos();
+            });
+        });
+
+        // INITIAL RENDER
+        renderTodos();
+
+    </script>
+
+</body>
+</html>
+```

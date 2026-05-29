@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Ayasha | Accessible Portfolio Website</title>
+
+    <meta name="description" content="Accessible semantic HTML5 portfolio website with WCAG guidelines and SEO optimization.">
+
+    <meta name="keywords" content="Portfolio, HTML5, Accessibility, WCAG, Semantic Website, Web Developer">
+
+    <meta name="author" content="Ayasha">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ayasha Portfolio">
+    <meta property="og:description" content="Accessible and responsive portfolio website.">
+    <meta property="og:type" content="website">
+
+    <style>
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111827;
+            --primary-color: #2563eb;
+            --secondary-color: #1e293b;
+            --card-bg: #f9fafb;
+            --border-color: #d1d5db;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --primary-color: #60a5fa;
+            --secondary-color: #020617;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 1rem;
+            background: black;
+            color: white;
+            padding: 0.8rem 1rem;
+            z-index: 999;
+            border-radius: 6px;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        header {
+            background: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        main {
+            width: min(1200px, 90%);
+            margin: auto;
+            padding: 3rem 0;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b 0%, #f06595 25%, #845ef7 50%, #5c7cfa 75%, #339af0 100%);
+            background-size: 300% 300%;
+            animation: gradientMove 10s ease infinite;
+            color: white;
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-top: 1.5rem;
+            background: white;
+            color: #111827;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            background: linear-gradient(135deg, #ffffff, #f1f3f5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.4);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: auto;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes floatCard {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255,255,255,0.5);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            animation: floatCard 6s ease-in-out infinite;
+            box-shadow: var(--shadow);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #ff6b6b, #845ef7, #339af0);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        form {
+            max-width: 700px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        input:focus,
+        textarea:focus,
+        button:focus,
+        a:focus {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+        section:nth-child(even) {
+            background: linear-gradient(135deg, rgba(255,107,107,0.05), rgba(132,94,247,0.05));
+            border-radius: 24px;
+            padding: 4rem 2rem;
+        }
+
+        h2 {
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #845ef7, #339af0);
+            display: block;
+            margin: 1rem auto 0;
+            border-radius: 20px;
+        }
+
+        input,
+        textarea {
+            transition: all 0.3s ease;
+        }
+
+        input:hover,
+        textarea:hover {
+            border-color: var(--primary-color);
+        }
+
+        input:focus,
+        textarea:focus {
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(37,99,235,0.2);
+        }
+
+        .theme-toggle {
+            animation: glow 4s infinite ease-in-out;
+        }
+
+        /* ACTIVE NAVIGATION LINK */
+        .active-link {
+            color: #ffd43b !important;
+            position: relative;
+        }
+
+        .active-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #ff6b6b, #845ef7, #339af0);
+        }
+
+        /* SCROLL REVEAL ANIMATION */
+        .card {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .show-card {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff6b6b, #845ef7, #339af0);
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #fa5252, #7048e8, #1c7ed6);
+        }
+
+        /* HERO TEXT ANIMATION */
+        .hero h1 {
+            animation: slideDown 1.2s ease;
+        }
+
+        .hero p {
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* GLASSMORPHISM EFFECT */
+        .card,
+        form {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* FANCY IMAGE EFFECT */
+        .profile-image {
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* MOBILE FIRST */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 5rem 1.5rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+            .hero {
+                padding: 6rem 3rem;
+            }
+
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+
+            .card-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SKIP NAVIGATION -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+    <header role="banner">
+
+        <nav aria-label="Main Navigation">
+
+            <div class="logo">Ayasha</div>
+
+            <ul class="nav-links">
+                <li>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        Toggle Theme
+                    </button>
+                </li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section
+            id="home"
+            class="hero"
+            aria-labelledby="hero-heading"
+        >
+
+            <div class="hero-content">
+
+                <h1 id="hero-heading">
+                    Hello, I'm Ayasha
+                </h1>
+
+                <p>
+                    A passionate web developer focused on building
+                    accessible, responsive, semantic, and modern websites.
+                </p>
+
+                <a href="#projects" class="btn">
+                    Explore Projects
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section
+            id="about"
+            aria-labelledby="about-heading"
+        >
+
+            <h2 id="about-heading">About Me</h2>
+
+            <div class="about-grid">
+
+                <img
+                    src="https://via.placeholder.com/250"
+                    alt="Portrait of Ayasha"
+                    class="profile-image"
+                >
+
+                <div>
+                    <p>
+                        I specialize in creating modern web applications
+                        using HTML5, CSS3, JavaScript, Python, Flask,
+                        and accessibility best practices.
+                    </p>
+
+                    <p>
+                        My focus is on clean UI, responsive layouts,
+                        semantic structure, and WCAG-compliant design.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section aria-labelledby="skills-heading">
+
+            <h2 id="skills-heading">Skills</h2>
+
+            <div class="card-container">
+
+                <article class="card">
+                    <h3>Frontend</h3>
+                    <p>
+                        HTML5, CSS3, JavaScript,
+                        Responsive Design, Accessibility
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Backend</h3>
+                    <p>
+                        Python, Flask, FastAPI, MongoDB
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Tools</h3>
+                    <p>
+                        GitHub, VS Code, Figma, Firebase
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section
+            id="projects"
+            aria-labelledby="projects-heading"
+        >
+
+            <h2 id="projects-heading">Projects</h2>
+
+            <div class="card-container">
+
+                <article class="card">
+                    <h3>Reservation Portal</h3>
+                    <p>
+                        A responsive booking portal for train,
+                        bus, and flight reservations.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Deepfake Video Dubbing</h3>
+                    <p>
+                        AI-powered automated video dubbing using
+                        Whisper and Wav2Lip.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Live Queue Alert System</h3>
+                    <p>
+                        Real-time queue management system for hospitals,
+                        banks, and offices.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section
+            id="contact"
+            aria-labelledby="contact-heading"
+        >
+
+            <h2 id="contact-heading">Contact Me</h2>
+
+            <form aria-label="Accessible Contact Form">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        aria-required="true"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        aria-required="true"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        required
+                        aria-required="true"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 Ayasha. All Rights Reserved.
+        </p>
+    </footer>
+
+<script>
+
+        // THEME TOGGLE
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+
+            const currentTheme = document.body.classList.contains('dark-mode')
+                ? 'dark'
+                : 'light';
+
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        // LOAD SAVED THEME
+        window.addEventListener('load', () => {
+
+            const savedTheme = localStorage.getItem('theme');
+
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+
+        });
+
+        // SMOOTH ACTIVE NAVIGATION
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+
+            let current = '';
+
+            sections.forEach(section => {
+
+                const sectionTop = section.offsetTop;
+
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active-link');
+                }
+            });
+        });
+
+        // FORM SUBMISSION
+        const form = document.querySelector('form');
+
+        form.addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+            alert('Message Sent Successfully!');
+
+            form.reset();
+        });
+
+        // SCROLL ANIMATION
+        const cards = document.querySelectorAll('.card');
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show-card');
+                }
+            });
+
+        }, {
+            threshold: 0.2
+        });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+
+    </script>
+
+</body>
+</html>
+
